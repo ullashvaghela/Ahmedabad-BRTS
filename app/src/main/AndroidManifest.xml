@@ -10,7 +10,7 @@
         android:hardwareAccelerated="true"
         android:label="Ahmedabad BRTS"
         android:supportsRtl="true"
-        android:theme="@style/Theme.Material3.DayNight.NoActionBar"
+        android:theme="@style/Theme.AhmedabadBRTS"
         android:usesCleartextTraffic="false">
         <activity
             android:name=".MainActivity"

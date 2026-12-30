@@ -114,7 +114,11 @@ class MainActivity : AppCompatActivity() {
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
                 webView.evaluateJavascript(
-                    "(function(){var ids=['android-modal','api-modal','legend-popover'];for(var i=0;i
+                    "(function(){var ids=['android-modal','api-modal','legend-popover'];" +
+                        "for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);" +
+                        "if(el){var s=getComputedStyle(el);if(s.display!=='none'&&s.visibility!=='hidden'){el.style.display='none';return '1';}}}" +
+                        "return '0';})();"
+                ) { handled ->
                     if (handled != "\"1\"") {
                         if (webView.canGoBack()) webView.goBack() else finish()
                     }
